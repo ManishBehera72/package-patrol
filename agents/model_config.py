@@ -104,7 +104,7 @@ def build_default_profiles() -> dict[str, list[ModelProfile]]:
     )
     gemini_fast = ModelProfile(
         provider="gemini",
-        model_id=os.getenv("GEMINI_FAST_MODEL", "gemini-2.5-flash"),
+        model_id=os.getenv("GEMINI_FAST_MODEL", "gemini-3.5-flash"),
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         api_key_env="GEMINI_API_KEY",
         timeout_sec=timeout,
@@ -112,7 +112,7 @@ def build_default_profiles() -> dict[str, list[ModelProfile]]:
     )
     gemini_reasoning = ModelProfile(
         provider="gemini",
-        model_id=os.getenv("GEMINI_REASONING_MODEL", "gemini-2.5-flash"),
+        model_id=os.getenv("GEMINI_REASONING_MODEL", "gemini-3.5-flash"),
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         api_key_env="GEMINI_API_KEY",
         timeout_sec=timeout,
@@ -173,6 +173,7 @@ class ModelRouter:
         headers = {
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
+            "User-Agent": "PackagePatrol/1.0",
         }
         if profile.provider == "openrouter":
             headers["HTTP-Referer"] = "https://github.com/ayushk-01-ak/package-patrol"
